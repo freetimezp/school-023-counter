@@ -1,18 +1,1030 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta name="theme-color" content="#F2EFE7" />
 
-<body>
-    start
+        <meta
+            name="description"
+            content="Learn how to create circular number counters, center content, and build clear typography hierarchy with HTML and CSS."
+        />
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <title>023 — Circular Number Counter | Frontend School</title>
 
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Icons -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <!-- =========================================
+            APP SHELL
+        ========================================== -->
+
+        <div class="app-shell">
+            <!-- MOBILE OVERLAY -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- =====================================
+                SIDEBAR
+            ====================================== -->
+
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-inner">
+                    <!-- BRAND -->
+                    <a href="#overview" class="brand">
+                        <span class="brand-mark">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+
+                        <span class="brand-copy">
+                            <strong>FRONTEND</strong>
+                            <small>FIELD NOTES / 2026</small>
+                        </span>
+                    </a>
+
+                    <!-- LESSON INFO -->
+                    <div class="sidebar-lesson">
+                        <span class="eyebrow">LESSON 023</span>
+
+                        <h2>Circular<br />Number Counter</h2>
+
+                        <p>Shape, alignment and visual hierarchy.</p>
+                    </div>
+
+                    <!-- NAVIGATION -->
+                    <nav class="sidebar-nav" aria-label="Lesson navigation">
+                        <span class="nav-heading">LEARNING PATH</span>
+
+                        <a href="#overview" class="nav-link active">
+                            <span class="nav-index">01</span>
+                            <span>Overview</span>
+                            <i
+                                class="fa-solid fa-arrow-up-right-from-square"
+                            ></i>
+                        </a>
+
+                        <a href="#anatomy" class="nav-link">
+                            <span class="nav-index">02</span>
+                            <span>Counter anatomy</span>
+                        </a>
+
+                        <a href="#alignment" class="nav-link">
+                            <span class="nav-index">03</span>
+                            <span>Centered content</span>
+                        </a>
+
+                        <a href="#typography" class="nav-link">
+                            <span class="nav-index">04</span>
+                            <span>Typography</span>
+                        </a>
+
+                        <a href="#counter-lab" class="nav-link">
+                            <span class="nav-index">05</span>
+                            <span>Interactive lab</span>
+                        </a>
+
+                        <a href="#code-lab" class="nav-link">
+                            <span class="nav-index">06</span>
+                            <span>Code lab</span>
+                        </a>
+
+                        <a href="#takeaways" class="nav-link">
+                            <span class="nav-index">07</span>
+                            <span>Takeaways</span>
+                        </a>
+                    </nav>
+
+                    <!-- SIDEBAR PROGRESS -->
+                    <div class="sidebar-progress">
+                        <div class="sidebar-progress-heading">
+                            <span>YOUR PROGRESS</span>
+                            <strong id="sidebarProgress">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <span
+                                class="progress-fill"
+                                id="sidebarProgressFill"
+                            ></span>
+                        </div>
+
+                        <p>Explore each section to complete this lesson.</p>
+                    </div>
+
+                    <!-- SIDEBAR FOOTER -->
+                    <div class="sidebar-footer">
+                        <span class="sidebar-footer-dot"></span>
+                        <span>PART OF THE 1000 LESSON ROADMAP</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- =====================================
+                MAIN CONTENT
+            ====================================== -->
+
+            <main class="main-content">
+                <!-- TOPBAR -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button
+                            class="menu-toggle"
+                            id="menuToggle"
+                            type="button"
+                            aria-label="Open navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false"
+                        >
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div class="breadcrumb">
+                            <span>Frontend School</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <strong>023</strong>
+                        </div>
+                    </div>
+
+                    <div class="topbar-right">
+                        <span class="lesson-status">
+                            <span></span>
+                            IN PROGRESS
+                        </span>
+
+                        <span class="topbar-number">023 / 1000</span>
+                    </div>
+                </header>
+
+                <!-- =================================
+                    OVERVIEW
+                ================================== -->
+
+                <section class="section overview-section" id="overview">
+                    <div class="section-inner">
+                        <div class="overview-heading">
+                            <div class="eyebrow">
+                                <span class="eyebrow-line"></span>
+                                HTML / CSS FUNDAMENTALS
+                            </div>
+
+                            <div class="overview-title-row">
+                                <div>
+                                    <h1>
+                                        Numbers<br />
+                                        <span>in focus.</span>
+                                    </h1>
+
+                                    <p class="overview-description">
+                                        Learn to build circular number counters,
+                                        align content with precision, and create
+                                        typography that communicates clearly.
+                                    </p>
+                                </div>
+
+                                <span class="hero-index">023</span>
+                            </div>
+                        </div>
+
+                        <!-- HERO SHOWCASE -->
+
+                        <div class="hero-showcase">
+                            <div class="hero-showcase-copy">
+                                <span class="eyebrow">THE COMPONENT</span>
+
+                                <h2>
+                                    Small shape.<br />
+                                    Clear message.
+                                </h2>
+
+                                <p>
+                                    A circular counter is a compact visual
+                                    component that gives numbers a strong
+                                    presence and makes information easier to
+                                    scan.
+                                </p>
+
+                                <a href="#anatomy" class="text-link">
+                                    Explore the anatomy
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                            <div class="hero-counter-stage">
+                                <div class="stage-label stage-label-top">
+                                    FIG. 023 — A
+                                </div>
+
+                                <div
+                                    class="counter-circle hero-counter"
+                                    aria-label="75 percent completed"
+                                >
+                                    <div class="counter-circle-inner">
+                                        <span class="counter-value">75</span>
+
+                                        <span class="counter-unit">%</span>
+
+                                        <span class="counter-caption">
+                                            COMPLETED
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="stage-label stage-label-bottom">
+                                    CIRCULAR / CENTERED / BALANCED
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CONCEPT CARDS -->
+
+                        <div class="concept-grid">
+                            <article class="concept-card">
+                                <span class="concept-number">01</span>
+
+                                <div class="concept-icon">
+                                    <i class="fa-solid fa-circle"></i>
+                                </div>
+
+                                <h3>Circular shape</h3>
+
+                                <p>
+                                    Create perfect circles with equal width,
+                                    height and border-radius.
+                                </p>
+                            </article>
+
+                            <article class="concept-card">
+                                <span class="concept-number">02</span>
+
+                                <div class="concept-icon">
+                                    <i class="fa-solid fa-crosshairs"></i>
+                                </div>
+
+                                <h3>Centered content</h3>
+
+                                <p>
+                                    Position numbers and labels precisely using
+                                    Flexbox and Grid.
+                                </p>
+                            </article>
+
+                            <article class="concept-card">
+                                <span class="concept-number">03</span>
+
+                                <div class="concept-icon">
+                                    <i class="fa-solid fa-font"></i>
+                                </div>
+
+                                <h3>Typography</h3>
+
+                                <p>
+                                    Combine size, weight and spacing to
+                                    establish visual hierarchy.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    COUNTER ANATOMY
+                ================================== -->
+
+                <section class="section anatomy-section" id="anatomy">
+                    <div class="section-inner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">01 — STRUCTURE</span>
+
+                                <h2>Inside the circle.</h2>
+                            </div>
+
+                            <p>
+                                Every detail has a purpose. Separate the shape
+                                from its content to create a reusable component.
+                            </p>
+                        </div>
+
+                        <div class="anatomy-layout">
+                            <!-- COMPONENT PREVIEW -->
+                            <div class="anatomy-preview">
+                                <div class="anatomy-preview-top">
+                                    <span>COMPONENT BREAKDOWN</span>
+                                    <span>01 / 03</span>
+                                </div>
+
+                                <div class="anatomy-circle-wrap">
+                                    <div class="anatomy-circle">
+                                        <div class="anatomy-circle-content">
+                                            <span class="anatomy-value">
+                                                08
+                                            </span>
+
+                                            <span class="anatomy-label">
+                                                PROJECTS
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <span class="anatomy-marker marker-one">
+                                        <span></span>
+                                        NUMBER
+                                    </span>
+
+                                    <span class="anatomy-marker marker-two">
+                                        <span></span>
+                                        LABEL
+                                    </span>
+
+                                    <span class="anatomy-marker marker-three">
+                                        <span></span>
+                                        SHAPE
+                                    </span>
+                                </div>
+
+                                <div class="anatomy-preview-bottom">
+                                    <span>01 — CONTENT</span>
+                                    <span>02 — ALIGNMENT</span>
+                                    <span>03 — DIMENSIONS</span>
+                                </div>
+                            </div>
+
+                            <!-- EXPLANATION -->
+                            <div class="anatomy-details">
+                                <article class="detail-item">
+                                    <span class="detail-index">A</span>
+
+                                    <div>
+                                        <h3>The number</h3>
+
+                                        <p>
+                                            The main value should be the most
+                                            visually prominent element inside
+                                            the circle.
+                                        </p>
+                                    </div>
+                                </article>
+
+                                <article class="detail-item">
+                                    <span class="detail-index">B</span>
+
+                                    <div>
+                                        <h3>The label</h3>
+
+                                        <p>
+                                            A short label gives context to the
+                                            number and improves readability.
+                                        </p>
+                                    </div>
+                                </article>
+
+                                <article class="detail-item">
+                                    <span class="detail-index">C</span>
+
+                                    <div>
+                                        <h3>The container</h3>
+
+                                        <p>
+                                            Equal width and height combined with
+                                            border-radius create a perfect
+                                            circular shape.
+                                        </p>
+                                    </div>
+                                </article>
+
+                                <div class="code-note">
+                                    <span class="code-note-icon">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                    </span>
+
+                                    <p>
+                                        <strong>Remember:</strong>
+                                        The circle is only a container. Flexbox
+                                        or Grid controls how its inner content
+                                        is positioned.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    CENTERED CONTENT
+                ================================== -->
+
+                <section class="section alignment-section" id="alignment">
+                    <div class="section-inner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">02 — POSITIONING</span>
+
+                                <h2>Everything in its place.</h2>
+                            </div>
+
+                            <p>
+                                Centering is more than moving an element to the
+                                middle. It is about controlling the relationship
+                                between content and space.
+                            </p>
+                        </div>
+
+                        <div class="alignment-grid">
+                            <!-- FLEXBOX -->
+                            <article class="alignment-card">
+                                <div class="alignment-card-header">
+                                    <span class="alignment-tag">METHOD 01</span>
+
+                                    <h3>Flexbox</h3>
+
+                                    <p>
+                                        Center content on both axes with two
+                                        alignment properties.
+                                    </p>
+                                </div>
+
+                                <div class="alignment-demo flex-demo">
+                                    <div class="alignment-demo-circle">
+                                        <span>75</span>
+                                        <small>POINTS</small>
+                                    </div>
+
+                                    <span
+                                        class="alignment-axis axis-horizontal"
+                                    ></span>
+                                    <span
+                                        class="alignment-axis axis-vertical"
+                                    ></span>
+                                </div>
+
+                                <div class="alignment-code">
+                                    <code>display: flex;</code>
+                                    <code>align-items: center;</code>
+                                    <code>justify-content: center;</code>
+                                </div>
+                            </article>
+
+                            <!-- GRID -->
+                            <article class="alignment-card">
+                                <div class="alignment-card-header">
+                                    <span class="alignment-tag">METHOD 02</span>
+
+                                    <h3>CSS Grid</h3>
+
+                                    <p>
+                                        Use place-items to center content in a
+                                        single declaration.
+                                    </p>
+                                </div>
+
+                                <div class="alignment-demo grid-demo">
+                                    <div class="alignment-demo-circle">
+                                        <span>75</span>
+                                        <small>POINTS</small>
+                                    </div>
+
+                                    <span
+                                        class="alignment-axis axis-horizontal"
+                                    ></span>
+                                    <span
+                                        class="alignment-axis axis-vertical"
+                                    ></span>
+                                </div>
+
+                                <div class="alignment-code">
+                                    <code>display: grid;</code>
+                                    <code>place-items: center;</code>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="alignment-tip">
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <p>
+                                <strong>Pro tip:</strong>
+                                For a simple circular counter, CSS Grid with
+                                <code>place-items: center</code> is a clean and
+                                compact solution.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    TYPOGRAPHY
+                ================================== -->
+
+                <section class="section typography-section" id="typography">
+                    <div class="section-inner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">
+                                    03 — VISUAL HIERARCHY
+                                </span>
+
+                                <h2>Make numbers speak.</h2>
+                            </div>
+
+                            <p>
+                                Typography determines what people notice first.
+                                Build a clear relationship between the value,
+                                unit and supporting label.
+                            </p>
+                        </div>
+
+                        <div class="type-showcase">
+                            <div class="type-specimen">
+                                <span class="type-specimen-label">
+                                    PRIMARY VALUE
+                                </span>
+
+                                <div class="type-big-number">
+                                    128
+                                    <span>+</span>
+                                </div>
+
+                                <span class="type-specimen-caption">
+                                    SPACE GROTESK / 700 / 96PX
+                                </span>
+                            </div>
+
+                            <div class="type-properties">
+                                <div class="type-property">
+                                    <span>FONT FAMILY</span>
+                                    <strong>Space Grotesk</strong>
+                                </div>
+
+                                <div class="type-property">
+                                    <span>FONT WEIGHT</span>
+                                    <strong>700 / Bold</strong>
+                                </div>
+
+                                <div class="type-property">
+                                    <span>LINE HEIGHT</span>
+                                    <strong>0.9</strong>
+                                </div>
+
+                                <div class="type-property">
+                                    <span>LETTER SPACING</span>
+                                    <strong>-0.06em</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="type-scale">
+                            <div class="type-scale-heading">
+                                <span>TYPE SCALE</span>
+                                <span>SIZE / HIERARCHY</span>
+                            </div>
+
+                            <div class="type-scale-row">
+                                <span class="scale-name">DISPLAY</span>
+                                <span class="scale-sample scale-display">
+                                    128
+                                </span>
+                                <span class="scale-size">96px</span>
+                            </div>
+
+                            <div class="type-scale-row">
+                                <span class="scale-name">HEADING</span>
+                                <span class="scale-sample scale-heading">
+                                    Projects
+                                </span>
+                                <span class="scale-size">32px</span>
+                            </div>
+
+                            <div class="type-scale-row">
+                                <span class="scale-name">BODY</span>
+                                <span class="scale-sample scale-body">
+                                    Completed projects
+                                </span>
+                                <span class="scale-size">16px</span>
+                            </div>
+
+                            <div class="type-scale-row">
+                                <span class="scale-name">CAPTION</span>
+                                <span class="scale-sample scale-caption">
+                                    TOTAL COMPLETED
+                                </span>
+                                <span class="scale-size">11px</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    INTERACTIVE COUNTER LAB
+                ================================== -->
+
+                <section class="section counter-lab-section" id="counter-lab">
+                    <div class="section-inner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">04 — EXPERIMENT</span>
+
+                                <h2>Build your counter.</h2>
+                            </div>
+
+                            <p>
+                                Change the number, size and appearance.
+                                Experiment with the component and see how the
+                                visual result changes.
+                            </p>
+                        </div>
+
+                        <div class="counter-lab">
+                            <!-- LIVE PREVIEW -->
+                            <div class="counter-lab-preview">
+                                <div class="lab-preview-header">
+                                    <span>LIVE PREVIEW</span>
+
+                                    <span class="live-indicator">
+                                        <span></span>
+                                        LIVE
+                                    </span>
+                                </div>
+
+                                <div class="lab-preview-stage">
+                                    <div
+                                        class="lab-counter-circle"
+                                        id="labCounter"
+                                    >
+                                        <div class="lab-counter-content">
+                                            <span
+                                                class="lab-counter-value"
+                                                id="labCounterValue"
+                                            >
+                                                75
+                                            </span>
+
+                                            <span
+                                                class="lab-counter-label"
+                                                id="labCounterLabel"
+                                            >
+                                                COMPLETED
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="lab-preview-footer">
+                                    <span>COUNTER / 023</span>
+                                    <span id="labPreviewStatus">75 / 100</span>
+                                </div>
+                            </div>
+
+                            <!-- CONTROLS -->
+                            <div class="counter-lab-controls">
+                                <div class="lab-controls-heading">
+                                    <span>COMPONENT SETTINGS</span>
+                                    <button
+                                        type="button"
+                                        id="resetCounter"
+                                        class="reset-button"
+                                    >
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                        RESET
+                                    </button>
+                                </div>
+
+                                <!-- NUMBER -->
+                                <div class="control-group">
+                                    <div class="control-label">
+                                        <label for="counterNumber">
+                                            Number
+                                        </label>
+                                        <output id="counterNumberOutput">
+                                            75
+                                        </output>
+                                    </div>
+
+                                    <input
+                                        type="range"
+                                        id="counterNumber"
+                                        min="0"
+                                        max="100"
+                                        value="75"
+                                    />
+                                </div>
+
+                                <!-- SIZE -->
+                                <div class="control-group">
+                                    <div class="control-label">
+                                        <label for="counterSize">
+                                            Circle size
+                                        </label>
+                                        <output id="counterSizeOutput">
+                                            220px
+                                        </output>
+                                    </div>
+
+                                    <input
+                                        type="range"
+                                        id="counterSize"
+                                        min="140"
+                                        max="300"
+                                        value="220"
+                                        step="10"
+                                    />
+                                </div>
+
+                                <!-- LABEL -->
+                                <div class="control-group">
+                                    <div class="control-label">
+                                        <label for="counterLabel">Label</label>
+                                    </div>
+
+                                    <input
+                                        type="text"
+                                        id="counterLabel"
+                                        value="COMPLETED"
+                                        maxlength="18"
+                                        placeholder="Enter a label"
+                                    />
+                                </div>
+
+                                <!-- COLOR -->
+                                <div class="control-group">
+                                    <div class="control-label">
+                                        <span>Color theme</span>
+                                    </div>
+
+                                    <div class="color-options">
+                                        <button
+                                            type="button"
+                                            class="color-option active"
+                                            data-color="#2457F5"
+                                            aria-label="Cobalt blue"
+                                            aria-pressed="true"
+                                            style="--swatch: #2457f5"
+                                        ></button>
+
+                                        <button
+                                            type="button"
+                                            class="color-option"
+                                            data-color="#EF765B"
+                                            aria-label="Coral"
+                                            aria-pressed="false"
+                                            style="--swatch: #ef765b"
+                                        ></button>
+
+                                        <button
+                                            type="button"
+                                            class="color-option"
+                                            data-color="#252522"
+                                            aria-label="Charcoal"
+                                            aria-pressed="false"
+                                            style="--swatch: #252522"
+                                        ></button>
+
+                                        <button
+                                            type="button"
+                                            class="color-option"
+                                            data-color="#8B68D8"
+                                            aria-label="Violet"
+                                            aria-pressed="false"
+                                            style="--swatch: #8b68d8"
+                                        ></button>
+                                    </div>
+                                </div>
+
+                                <!-- COUNTER ACTIONS -->
+                                <div class="lab-actions">
+                                    <button
+                                        type="button"
+                                        class="lab-action-button"
+                                        id="decreaseCounter"
+                                    >
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="lab-action-button lab-action-primary"
+                                        id="increaseCounter"
+                                    >
+                                        <i class="fa-solid fa-plus"></i>
+                                        INCREASE
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    CODE LAB
+                ================================== -->
+
+                <section class="section code-lab-section" id="code-lab">
+                    <div class="section-inner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">05 — IMPLEMENTATION</span>
+
+                                <h2>From design to code.</h2>
+                            </div>
+
+                            <p>
+                                Understand the essential CSS properties behind
+                                the circular counter component.
+                            </p>
+                        </div>
+
+                        <div class="code-lab-card">
+                            <div class="code-lab-header">
+                                <div class="code-window-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <span>counter.css</span>
+
+                                <button
+                                    type="button"
+                                    class="copy-code-button"
+                                    id="copyCode"
+                                >
+                                    <i class="fa-regular fa-copy"></i>
+                                    COPY
+                                </button>
+                            </div>
+
+                            <pre
+                                class="code-block"
+                            ><code id="codeSnippet">.counter {
+    width: 220px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: #2457f5;
+    color: #ffffff;
+}
+
+.counter__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.counter__number {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+}
+
+.counter__label {
+    margin-top: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+}</code></pre>
+
+                            <div class="code-lab-footer">
+                                <span>HTML + CSS</span>
+                                <span>REUSABLE COMPONENT</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    TAKEAWAYS
+                ================================== -->
+
+                <section class="section takeaways-section" id="takeaways">
+                    <div class="section-inner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">06 — RECAP</span>
+
+                                <h2>Remember the essentials.</h2>
+                            </div>
+
+                            <p>
+                                A quick review of the techniques introduced in
+                                this lesson.
+                            </p>
+                        </div>
+
+                        <div class="takeaways-list">
+                            <div class="takeaway-item">
+                                <span>01</span>
+                                <p>
+                                    Use equal width and height with
+                                    <code>border-radius: 50%</code>
+                                    to create a circle.
+                                </p>
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+
+                            <div class="takeaway-item">
+                                <span>02</span>
+                                <p>
+                                    Use Flexbox or Grid to center content
+                                    horizontally and vertically.
+                                </p>
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+
+                            <div class="takeaway-item">
+                                <span>03</span>
+                                <p>
+                                    Build a clear typography hierarchy with
+                                    size, weight and spacing.
+                                </p>
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+
+                            <div class="takeaway-item">
+                                <span>04</span>
+                                <p>
+                                    Keep components reusable and responsive with
+                                    CSS properties.
+                                </p>
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="lesson-complete-card">
+                            <div>
+                                <span class="eyebrow">LESSON 023</span>
+
+                                <h2>
+                                    Good design<br />
+                                    is in the details.
+                                </h2>
+
+                                <p>
+                                    You have explored circular shapes, alignment
+                                    and typography. Now put these concepts into
+                                    practice.
+                                </p>
+                            </div>
+
+                            <div class="complete-mark">
+                                <i class="fa-solid fa-arrow-up-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =================================
+                    FOOTER
+                ================================== -->
+
+                <footer class="main-footer">
+                    <div class="footer-brand">
+                        <span class="brand-mark">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+
+                        <span>FRONTEND FIELD NOTES</span>
+                    </div>
+
+                    <span class="footer-copy">
+                        LESSON 023 / 1000 — KEEP BUILDING.
+                    </span>
+
+                    <a href="#overview" class="back-to-top">
+                        BACK TO TOP
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </a>
+                </footer>
+            </main>
+        </div>
+
+        <!-- Scripts -->
+        <script src="./assets/js/main.js" defer></script>
+    </body>
 </html>
